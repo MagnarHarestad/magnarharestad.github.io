@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MagVocoder - a free vocal transformer for Windows, as a VST3 plug-in and an app</title>
+<meta name="description" content="MagVocoder is a free vocal plug-in for Windows. It tunes a voice hard or gently, makes harmonies and a choir of it, plays it from a keyboard, and has a voice-driven synth, a vocoder, a talkbox and a step-driven time warp. VST3, and an app of its own.">
+<meta name="theme-color" content="#08090d">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="favicon.png" alt="">MagVocoder</a>
+    <span class="pill" id="version">v1.0</span>
+    <nav>
+      <a href="#tune">Tune</a><a href="#harmony">Harmony</a><a href="#instruments">Instruments</a><a href="#shape">Shape</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#how">How it works</a>
+    </nav>
+    <a class="get" href="#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="voice" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow"><span>Tuning</span><span>Choir</span><span>Vocoder</span><span>Talkbox</span></p>
+      <h1>One voice. <span class="lit">A whole choir.</span></h1>
+      <p class="lead"><b>A free vocal transformer for Windows.</b> Sing one line and tune it, stack it into chords, make a choir
+        of it, or play it from a keyboard. A VST3 plug-in for your DAW, and an app of its own.</p>
+      <div class="cta" id="download">
+        <a class="btn main" id="windows" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/download/magvocoder-v1.0/MagVocoder-1.0-windows-x64.zip">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+          Download for Windows</a>
+        <a class="btn ghost" href="#start">How to get started</a>
+      </div>
+      <p class="meta">Windows 10 and 11, 64-bit · VST3 and app · released <time id="released" datetime="2026-12-30">2026-12-30</time> · <a id="notes" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/tag/magvocoder-v1.0">release notes</a></p>
+      <figure class="stage">
+        <div class="tilt" id="tilt">
+          <div class="titlebar" aria-hidden="true"><img src="favicon.png" alt=""><span id="titled">MagVocoder v1.0</span><i></i><i></i><i></i></div>
+          <img src="screenshots/voice.webp" width="1600" height="1040" alt="MagVocoder's window: pitch, harmony, voice and output at the left, the synth and the vocoder in the middle, the filter and effects at the right, and a keyboard along the bottom with the notes that sound">
+        </div>
+        <figcaption>The app, with a line sung in A minor. The keyboard shows what you sing and the voices made from it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Some of its 114 presets">
+    <div class="row">
+      <span class="c1">Hard Tune</span><span class="c2">Sunday Soul</span><span class="c3">Pipe Dream</span><span class="c4">Barbed Wire</span><span class="c1">Vowel Harmonium</span><span class="c2">Chamber Thirds</span><span class="c3">Robot Bands 16</span><span class="c4">Tape Stops</span><span class="c1">Stone Vault Choir</span><span class="c2">Glass Singer</span><span class="c3">Kit Of Notes</span><span class="c4">Night Cruise</span><span class="c1">Shimmer Echo</span><span class="c2">Evening Hymn</span><span class="c3">Droid Growl</span><span class="c4">Paper Planes</span>
+      <span class="c1" aria-hidden="true">Hard Tune</span><span class="c2" aria-hidden="true">Sunday Soul</span><span class="c3" aria-hidden="true">Pipe Dream</span><span class="c4" aria-hidden="true">Barbed Wire</span><span class="c1" aria-hidden="true">Vowel Harmonium</span><span class="c2" aria-hidden="true">Chamber Thirds</span><span class="c3" aria-hidden="true">Robot Bands 16</span><span class="c4" aria-hidden="true">Tape Stops</span><span class="c1" aria-hidden="true">Stone Vault Choir</span><span class="c2" aria-hidden="true">Glass Singer</span><span class="c3" aria-hidden="true">Kit Of Notes</span><span class="c4" aria-hidden="true">Night Cruise</span><span class="c1" aria-hidden="true">Shimmer Echo</span><span class="c2" aria-hidden="true">Evening Hymn</span><span class="c3" aria-hidden="true">Droid Growl</span><span class="c4" aria-hidden="true">Paper Planes</span>
+    </div>
+  </div>
+
+  <section id="tune">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">01</span>
+        <h2>In tune, hard or gently.</h2>
+        <p>See the voice as it is and as it comes out, note by note, while you sing.</p>
+      </div>
+      <figure class="wide reveal"><img src="screenshots/pitch.webp" width="880" height="420" loading="lazy" alt="The pitch panel: a thin wavering line for the voice, and over it a straight, stepped line for what comes out"></figure>
+      <div class="cells four">
+        <article class="cell reveal"><span class="label">Retune</span><h3>From robot to natural</h3><p>At 0 ms every note is flat and steps to the next. Turn it up, and slides and vibrato stay in.</p></article>
+        <article class="cell reveal"><span class="label">Scale</span><h3>Your scale, or your keys</h3><p>Choose a key and a scale, click the notes you want on the keyboard, or let a MIDI keyboard say which note to sing.</p></article>
+        <article class="cell reveal"><span class="label">Formant</span><h3>Bigger or smaller</h3><p>The voice's own sound does not follow its pitch. Move it by itself, up to an octave each way, for a giant or a child.</p></article>
+        <article class="cell reveal"><span class="label">Clean</span><h3>Ready for the mix</h3><p>De-ess, gate, presence, and a rider that evens out the level as a hand on the fader would.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="harmony">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">02</span>
+        <h2>Chords from one take.</h2>
+        <p>Thirds and fifths are counted in the scale you choose, so they turn out major or minor by themselves.</p>
+      </div>
+
+      <article class="spread reveal">
+        <div class="pic"><img src="screenshots/parts.webp" width="880" height="924" loading="lazy" alt="The PARTS page: seven voices with a level and a place each, and a picture of where they stand"></div>
+        <div>
+          <span class="label">Parts</span>
+          <h3>Seven voices around yours</h3>
+          <p>Octaves, fifths, thirds and one of your choice, above and below, each with its own level and place from left to right. Let them follow the melody, or stack them on a key: press one, and hear the whole chord.</p>
+          <ul class="chips"><li>11 ready stacks</li><li>Your own stacks</li><li>Up to 8 keys at a time</li><li>Glide</li></ul>
+        </div>
+      </article>
+
+      <article class="spread flip reveal">
+        <div class="pic"><img src="screenshots/choir.webp" width="880" height="924" loading="lazy" alt="The CHOIR page: eight kinds of choir, and four singers for each part drawn where they stand"></div>
+        <div>
+          <span class="label">Choir</span>
+          <h3>Up to six singers a part</h3>
+          <p>From tight doubles to a cathedral and a whole stand of supporters. The singers differ in tuning, timing, vibrato and colour, and not all of them sing along on every s and t. You choose how many they are, how loose and how wide.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="piano" id="piano" aria-hidden="true"></div>
+
+  <section id="instruments">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">03</span>
+        <h2>Play your voice.</h2>
+        <p>Four instruments that take their words and their colour from what you sing.</p>
+      </div>
+
+      <article class="spread reveal">
+        <div class="pic"><img src="screenshots/catch.webp" width="880" height="924" loading="lazy" alt="The CATCH page: the caught wave, the curve to the note, and knobs for the seam, the formant and the wobble"></div>
+        <div>
+          <span class="label">Catch</span>
+          <h3>Hold any sound as a note</h3>
+          <p>Each key catches the sound of its moment and holds it for as long as the key is down: a vowel, a drum hit, a breath. Play up to eight of them, let them slide into place, or catch again in time with the song. Keep the one you like as the synth's wave.</p>
+        </div>
+      </article>
+
+      <article class="spread flip reveal">
+        <div class="pic"><img src="screenshots/talkbox.webp" width="880" height="924" loading="lazy" alt="The TALKBOX page: the resonances of mouth and pipe, the drive's curve, and knobs for notes, movement and echo"></div>
+        <div>
+          <span class="label">Talkbox</span>
+          <h3>A plastic pipe and an amplifier</h3>
+          <p>Shape the mouth, choose how long the pipe is, and push it into drive, warmth and compression. Hold a key and talk: the key gives the note, your mouth the words. Phaser, flanger and echo follow the tempo of your song.</p>
+        </div>
+      </article>
+
+      <article class="spread reveal">
+        <div class="pic narrow"><img src="screenshots/vocoder.webp" width="345" height="935" loading="lazy" alt="The synth with the harmonics of its wave, and the vocoder under it"></div>
+        <div>
+          <span class="label">Synth and vocoder</span>
+          <h3>Sung by a synthesizer</h3>
+          <p>The synth sings every voice with the formants of yours. It has 64 waves of its own and eight FM sounds, and loads a single cycle from a WAV file. The vocoder is the classic kind, with 16, 24 or 32 bands, and speaks through the notes you hold or through another track.</p>
+          <ul class="chips"><li>Shape</li><li>Skew</li><li>Morph</li><li>Side-chain</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="shape">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">04</span>
+        <h2>Then bend it.</h2>
+        <p>Time and tone, drawn with the mouse.</p>
+      </div>
+
+      <article class="spread reveal">
+        <div class="pic"><img src="screenshots/warp.webp" width="880" height="924" loading="lazy" alt="The WARP page: sixteen steps, each with what it does to time, and the curve of where in time the sound is read"></div>
+        <div>
+          <span class="label">Warp</span>
+          <h3>Sixteen steps of time</h3>
+          <p>Repeat, stutter, reverse, half speed, tape stop, echo, octave or silence: choose what each step does to the voice, in the song's tempo. Or roll the dice until it fits.</p>
+        </div>
+      </article>
+
+      <article class="spread flip reveal">
+        <div class="pic"><img src="screenshots/eq.webp" width="880" height="924" loading="lazy" alt="The EQ page: six points on a curve over the spectrum of the voice"></div>
+        <div>
+          <span class="label">EQ</span>
+          <h3>Drag the curve</h3>
+          <p>Six points over the spectrum of your voice. Drag for frequency and gain, turn the wheel for width, and hold <kbd>Alt</kbd> to hear only that band. <b>Unmask</b> listens to the music in the side-chain and lifts the voice only where the music covers it.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">05</span>
+        <h2>114 places to begin.</h2>
+        <p>Presets in 13 groups, and your own beside them. A dark theme and a light one. Scroll sideways.</p>
+      </div>
+    </div>
+    <div class="rail" tabindex="0" role="region" aria-label="More pictures">
+      <figure><img src="screenshots/light.webp" width="1600" height="1040" loading="lazy" alt="MagVocoder in its light theme, silver and white with cyan and violet"><figcaption><b>Light</b></figcaption></figure>
+      <figure><img src="screenshots/presets.webp" width="1600" height="1040" loading="lazy" alt="The preset browser with its groups at the left"><figcaption><b>Presets</b></figcaption></figure>
+      <figure><img src="screenshots/voice.webp" width="1600" height="1040" loading="lazy" alt="MagVocoder in its dark theme, charcoal with blue"><figcaption><b>Dark</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">06</span>
+        <h2>Everything it does.</h2>
+      </div>
+      <div class="spec">
+        <div class="col reveal">
+          <h3>Sings</h3>
+          <dl>
+            <dt data-n="01">Four modes</dt><dd>In a scale, on one note, on the keys you play, or held on the note you sang.</dd>
+            <dt data-n="02">Eight scales</dt><dd>And one you click together on the keyboard.</dd>
+            <dt data-n="03">Robotize</dt><dd>Locks the overtones, for a metal throat.</dd>
+            <dt data-n="04">Wobble</dt><dd>Seven shapes, on the pitch or on the formants, free or in time.</dd>
+          </dl>
+        </div>
+        <div class="col reveal">
+          <h3>Colours</h3>
+          <dl>
+            <dt data-n="05">Freeze</dt><dd>Loops the last sixteenth, or up to a bar, for as long as you like.</dd>
+            <dt data-n="06">Space</dt><dd>A reverb of its own, from 0.3 to 8 seconds.</dd>
+            <dt data-n="07">Echo</dt><dd>In time, straight, dotted or in triplets, from side to side.</dd>
+            <dt data-n="08">Widen</dt><dd>Wide in stereo, and the same as before in mono.</dd>
+          </dl>
+        </div>
+        <div class="col reveal">
+          <h3>Compares</h3>
+          <dl>
+            <dt data-n="09">A and B</dt><dd>Two sounds side by side, each with a hundred steps of undo.</dd>
+            <dt data-n="10">Delta</dt><dd>Hear only what the plug-in changes.</dd>
+            <dt data-n="11">Match</dt><dd>As loud out as in, so that louder does not win.</dd>
+            <dt data-n="12">Banks</dt><dd>All your presets and stacks in one file, for another computer.</dd>
+          </dl>
+        </div>
+        <div class="col reveal">
+          <h3>Fits in</h3>
+          <dl>
+            <dt data-n="13">Latency</dt><dd>21, 30 or 41 ms, told to the DAW so that the tracks stay together.</dd>
+            <dt data-n="14">Automation</dt><dd>Every knob and button of the sound: 130 of them.</dd>
+            <dt data-n="15">Limiter</dt><dd>On from the start, so that no setting is a shock.</dd>
+            <dt data-n="16">The app</dt><dd>Mic and headphone volume, and an Auto that holds back noise and feedback.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">07</span>
+        <h2>Get started.</h2>
+        <p>Download, unzip, sing.</p>
+      </div>
+      <ol class="steps reveal">
+        <li>Download <a href="#download">the latest release</a> and unzip all of it where you like.</li>
+        <li>To try it at once, run <code>MagVocoder.exe</code>, press <b>AUDIO</b> and choose your microphone and headphones. Use headphones: with speakers, the microphone hears itself.</li>
+        <li>For your DAW, run <code>Install.cmd</code>. It installs the plug-in and the app for you alone, without administrator rights. Then start your DAW again.</li>
+        <li>Put MagVocoder on the vocal track. To play it, make a MIDI track with MagVocoder as its output. Begin with a preset.</li>
+      </ol>
+      <div class="notes reveal">
+        <div class="note"><p><b>The first time</b>, Windows may say that MagVocoder comes from an unknown publisher, as the program is not code-signed. Choose <b>More info → Run anyway</b>.</p></div>
+        <div class="note"><p><b>New versions:</b> click the version number at the top of the window. MagVocoder can look for a newer one each time it starts, if you say yes the first time the app asks. It updates the app and the plug-in with one click.</p></div>
+        <div class="note"><p><b>Not there yet:</b> versions for Mac and Linux, AAX for Pro Tools, and ASIO drivers in the app, which uses Windows' own sound. If your DAW does not find the plug-in, copy the folder <code>MagVocoder.vst3</code> to <code>C:\Program Files\Common Files\VST3</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">08</span>
+        <h2>How it works.</h2>
+      </div>
+      <div class="how reveal">
+        <div><div class="big">1<small>period</small></div><h3>Cut where the voice does</h3><p>The voice is cut into its own periods and laid out again at another pitch. That is why it keeps its colour, and why formants can be moved apart from the note.</p></div>
+        <div><div class="big">21<small>ms</small></div><h3>Close to live</h3><p>The shortest latency follows a voice down to 100 Hz. For a bass, choose a longer one: the lowest note it can follow is shown.</p></div>
+        <div><div class="big">4<small>%</small></div><h3>Easy on the computer</h3><p>So much of one core, in a processor from 2017, goes to the largest choir: eight keys with six singers each. When nobody sings, it sleeps.</p></div>
+        <div><div class="big">0<small>samples</small></div><h3>Made from scratch</h3><p>The sound engine, its waves and its presets are our own. No recordings of other people's voices are in it, and nothing you sing leaves your computer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="credits">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">09</span>
+        <h2>Thanks.</h2>
+      </div>
+      <div class="credits">
+        <p>MagVocoder is by Magnar Harestad of Censor Design. It is free to use, also for music you sell, and comes with no warranty.</p>
+        <p>The plug-in and its window are made with <a href="https://juce.com">JUCE</a>. The licences of what it is made of are in the download.</p>
+        <p>VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big" aria-hidden="true">MagVocoder</div>
+    <span>© 2026 Magnar Harestad · Censor Design</span>
+    <a href="https://github.com/MagnarHarestad/magnarharestad.github.io/issues/new?title=MagVocoder%3A%20">Report a problem</a>
+    <a href="https://magnarharestad.github.io/MagTracker/">MagTracker</a>
+    <a href="https://magnarharestad.github.io/MagPlaySID/">MagPlaySID</a>
+  </div>
+</footer>
+
+<script src="site.js?v=1" defer></script>
+</body>
+</html>
