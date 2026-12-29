@@ -167,8 +167,10 @@
       const version = release.tag_name.replace('magvocoder-', '');
       document.getElementById('version').textContent = version;
       document.getElementById('titled').textContent = `MagVocoder ${version}`;
-      const day = (release.published_at || '').slice(0, 10);
-      if (/^\d{4}-\d\d-\d\d$/.test(day)) {
+      // GitHub's time is UTC; the day is the reader's own
+      const at = new Date(release.published_at || ''), two = n => String(n).padStart(2, '0');
+      if (!isNaN(at)) {
+        const day = `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}`;
         const time = document.getElementById('released');
         time.textContent = day;
         time.dateTime = day;
