@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MagTracker - a ProTracker editor for Windows with three views of the song</title>
+<meta name="description" content="MagTracker is a free Amiga music editor for Windows. It writes standard ProTracker modules and PreTracker songs in a tracker view, a DAW view and a view where the song is drawn as lines, and opens songs from OctaMED, SoundTracker and other old Amiga trackers.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="favicon.png" alt="">MagTracker</a>
+    <span class="pill" id="version">v1.0</span>
+    <nav>
+      <a href="#views">Views</a><a href="#sampler">Sampler</a><a href="#songs">Songs</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#how">How it works</a>
+    </nav>
+    <a class="get" href="#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow"><span>ProTracker 2.3D</span><span>PreTracker</span><span>Cinter</span><span>Windows</span></p>
+      <h1>Four channels. <span class="raster">Three views.</span></h1>
+      <p class="lead"><b>A free editor for Amiga music, for Windows.</b> Write a song in a tracker, in a DAW or as lines drawn
+        over a keyboard. It is one and the same song, heard as an Amiga plays it and saved as an ordinary <code>.mod</code>.</p>
+      <div class="cta" id="download">
+        <a class="btn main" id="windows" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/download/magtracker-v1.0/MagTracker-1.0-windows-x64.zip">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+          Download for Windows</a>
+        <a class="btn ghost" href="#start">How to get started</a>
+      </div>
+      <p class="meta">Windows 10 and 11, 64-bit · nothing to install · released <time id="released" datetime="2026-12-29">2026-12-29</time> · <a id="notes" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/tag/magtracker-v1.0">release notes</a></p>
+      <figure class="stage">
+        <div class="tilt" id="tilt">
+          <div class="titlebar" aria-hidden="true"><img src="favicon.png" alt=""><span><span id="titled">MagTracker v1.0</span> - copper sunrise.mod</span><i></i><i></i><i></i></div>
+          <img src="screenshots/retro.webp" width="1600" height="1000" alt="MagTracker's Retro view playing a song: the positions along the top, the samples at the left, a scope for each of the four channels, and the pattern in large letters with the row that is heard lit in the middle">
+        </div>
+        <figcaption>The Retro view, playing. The pattern glides past the row you hear, with a scope over each channel.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Songs it opens">
+    <div class="row">
+      <span class="c1">ProTracker</span><span class="c1">NoiseTracker</span><span class="c2">PreTracker</span><span class="c3">OctaMED</span><span class="c3">MED</span><span class="c4">Ultimate Soundtracker</span><span class="c4">SoundTracker 2.6</span><span class="c1">Ice Tracker</span><span class="c2">Oktalyzer</span><span class="c3">SoundFX</span><span class="c4">DIGI Booster</span><span class="c1">ChipTracker</span><span class="c2">UNIC Tracker</span><span class="c3">NoiseRunner</span><span class="c4">PowerPacker</span>
+      <span class="c1" aria-hidden="true">ProTracker</span><span class="c1" aria-hidden="true">NoiseTracker</span><span class="c2" aria-hidden="true">PreTracker</span><span class="c3" aria-hidden="true">OctaMED</span><span class="c3" aria-hidden="true">MED</span><span class="c4" aria-hidden="true">Ultimate Soundtracker</span><span class="c4" aria-hidden="true">SoundTracker 2.6</span><span class="c1" aria-hidden="true">Ice Tracker</span><span class="c2" aria-hidden="true">Oktalyzer</span><span class="c3" aria-hidden="true">SoundFX</span><span class="c4" aria-hidden="true">DIGI Booster</span><span class="c1" aria-hidden="true">ChipTracker</span><span class="c2" aria-hidden="true">UNIC Tracker</span><span class="c3" aria-hidden="true">NoiseRunner</span><span class="c4" aria-hidden="true">PowerPacker</span>
+    </div>
+  </div>
+
+  <section id="views">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">01</span>
+        <h2>One song, seen three ways.</h2>
+        <p>Change view with <kbd>F12</kbd> at any time, also while it plays. What you do in one is there in the others.</p>
+      </div>
+
+      <article class="spread reveal">
+        <div class="pic"><img src="screenshots/pattern.webp" width="760" height="560" loading="lazy" alt="The pattern as it plays: a scope over each of the four channels, and the rows in large letters with the one that is heard lit"></div>
+        <div>
+          <span class="label">Retro</span>
+          <h3>ProTracker, with room to read</h3>
+          <p>ProTracker's keyboard, commands and block keys, round a pattern in large letters. The 31 samples stand at the left, the song's positions along the top, and a scope over each channel.</p>
+          <ul class="chips"><li>F1/F2 octaves</li><li>Hex columns</li><li>Blocks</li><li>Edit skip</li><li>Quantize</li><li>Mute and solo</li></ul>
+        </div>
+      </article>
+
+      <article class="spread flip reveal">
+        <div class="pic"><img src="screenshots/daw.webp" width="1600" height="1000" loading="lazy" alt="The DAW view: the song's positions as clips on four tracks, and under them the pattern as a piano roll"></div>
+        <div>
+          <span class="label">DAW</span>
+          <h3>Clips and a piano roll</h3>
+          <p>The positions are clips on four tracks: drag them into another order, duplicate them, insert new ones. Under them is the pattern as a piano roll, where you draw, move and erase notes.</p>
+        </div>
+      </article>
+
+      <article class="spread reveal">
+        <div class="pic"><img src="screenshots/lines.webp" width="1600" height="1000" loading="lazy" alt="The Lines view: every note of the song as a ring with a line for how long and at which pitch it sounds, over a keyboard"></div>
+        <div>
+          <span class="label">Lines</span>
+          <h3>Draw the song</h3>
+          <p>The whole song over a keyboard. A note is a ring, and its line shows how long it sounds, with its slides and vibrato. Drag out a line, bend it, cut it in two, or connect two so that one slides into the other. MagTracker writes the notes and commands for you.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sampler">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">02</span>
+        <h2>A sampler that finds the loop.</h2>
+        <p>Everything ProTracker does to a sample, in named groups, and some things it never did.</p>
+      </div>
+      <figure class="wide reveal"><img src="screenshots/sampler.webp" width="1600" height="1000" loading="lazy" alt="The sampler open under the pattern: the wave, and under it groups for play, view, select, edit, loop, volume, tone, pitch, mix and echo, a tuner with a needle and a chord maker"></figure>
+      <div class="cells four">
+        <article class="cell reveal"><span class="label">Loop</span><h3>Auto loop</h3><p>Mark roughly where the loop should be. It moves to the place nearby where the joint is heard the least, in tune with the sample, and what fades inside it is evened out.</p></article>
+        <article class="cell reveal"><span class="label">Tuner</span><h3>Auto-tune</h3><p>A needle shows how the sample lies against its note, following what plays. One click gives it the finetune that suits it.</p></article>
+        <article class="cell reveal"><span class="label">Chord</span><h3>Chords in one sample</h3><p>Choose up to four notes, or major, minor, sus4 and the rest, and get a new sample that is the chord.</p></article>
+        <article class="cell reveal"><span class="label">Edit</span><h3>And the tools you know</h3><p>Cut, crop, draw, fade, filter, resample, reverse, mix, echo, cross-fade, or make a sample from the pattern itself.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="piano" id="piano" aria-hidden="true"></div>
+
+  <section id="songs">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">03</span>
+        <h2>Old songs, and small ones.</h2>
+        <p>For what lies on your old disks, and for music that has to fit in an intro.</p>
+      </div>
+
+      <article class="spread reveal">
+        <div class="pic"><img src="screenshots/pretracker.webp" width="1366" height="720" loading="lazy" alt="A PreTracker song: its instruments in the list, and the instrument's wave and envelope under the pattern"></div>
+        <div>
+          <span class="label">PreTracker</span>
+          <h3>Songs made of waves</h3>
+          <p>PreTracker songs open, play, can be edited in all three views and are saved as <code>.prt</code> again. A new one begins with eight instruments. A module can be exported as a PreTracker song too; its samples are then imitated with waves, so it does not sound the same.</p>
+        </div>
+      </article>
+
+      <article class="spread flip reveal">
+        <div class="pic"><img src="screenshots/cinter.webp" width="680" height="313" loading="lazy" alt="Cinter's twelve numbers: the sine that is heard, the sine that moves it, and the envelope"></div>
+        <div>
+          <span class="label">Cinter</span>
+          <h3>A sound in twelve numbers</h3>
+          <p>Make basses, bells and drums with Cinter's synthesizer in the sampler. Export the song as Cinter data, and Cinter's own player makes the sounds again in your Amiga intro.</p>
+        </div>
+      </article>
+
+      <div class="cells">
+        <article class="cell reveal"><span class="label">OctaMED</span><h3>MED and OctaMED</h3><p>MMD0 to MMD3 become ProTracker songs as they open: long blocks, samples of several octaves, hold and decay. Synthesized sounds become samples.</p></article>
+        <article class="cell reveal"><span class="label">Before ProTracker</span><h3>SoundTracker and its heirs</h3><p>The SoundTrackers with 15 samples, SoundTracker 2.6, Ice Tracker, NoiseTracker, SoundFX, Oktalyzer, DIGI Booster and more, also packed with PowerPacker.</p></article>
+        <article class="cell reveal"><span class="label">What does not fit</span><h3>You are told</h3><p>A song with more than four channels keeps the four that play the most, and what has room of the others. MagTracker says what was left out, and never writes over the old file.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="films">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">04</span>
+        <h2>Music to a film.</h2>
+        <p>Or to a demo that runs on the Amiga.</p>
+      </div>
+      <article class="spread reveal">
+        <div class="pic"><img src="screenshots/video.webp" width="804" height="520" loading="lazy" alt="The Video Sync window with a film, its start in the song and its time"></div>
+        <div>
+          <span class="label">Video Sync</span>
+          <h3>The picture follows the song</h3>
+          <p>Open a film in a window of its own and it plays, stops and jumps with the music. Choose where in the song it starts, a frame at a time. With WinUAE on your computer, <b>Record Video from WinUAE</b> runs an Amiga program and films it for you.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">05</span>
+        <h2>In your colours.</h2>
+        <p>Eight colour schemes, one of your own, and three text sizes. Scroll sideways.</p>
+      </div>
+    </div>
+    <div class="rail" tabindex="0" role="region" aria-label="Colour schemes">
+      <figure><img src="screenshots/colours-gta6.webp" width="1180" height="900" loading="lazy" alt="MagTracker in pink, purple and orange"><figcaption><b>GTA6</b></figcaption></figure>
+      <figure><img src="screenshots/colours-aurora.webp" width="1180" height="900" loading="lazy" alt="MagTracker in green, cyan and violet"><figcaption><b>Aurora</b></figcaption></figure>
+      <figure><img src="screenshots/colours-fire.webp" width="1180" height="900" loading="lazy" alt="MagTracker in red, orange and yellow"><figcaption><b>Fire</b></figcaption></figure>
+      <figure><img src="screenshots/colours-amiga.webp" width="1180" height="900" loading="lazy" alt="MagTracker in the blue and orange of Workbench 1.3"><figcaption><b>Amiga</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">06</span>
+        <h2>Everything it does.</h2>
+      </div>
+      <div class="spec">
+        <div class="col reveal">
+          <h3>Plays</h3>
+          <dl>
+            <dt data-n="01">Every effect</dt><dd>0 to F and E0 to EF, with ProTracker 2.3D's own quirks.</dd>
+            <dt data-n="02">Amiga 500 or 1200</dt><dd>The output filter of either, the LED filter, and stereo as wide as you like.</dd>
+            <dt data-n="03">CIA or VBlank</dt><dd>Both ways of keeping time.</dd>
+            <dt data-n="04">Your speakers</dt><dd>Plug in headphones while it plays and the sound moves with you.</dd>
+          </dl>
+        </div>
+        <div class="col reveal">
+          <h3>Writes</h3>
+          <dl>
+            <dt data-n="05">Patterns</dt><dd>Transpose a track, a pattern or a block; expand, shrink, reverse, join.</dd>
+            <dt data-n="06">Recording</dt><dd>From the keyboard as the song plays, with quantize and a metronome.</dd>
+            <dt data-n="07">Sample numbers</dt><dd>Exchange, replace or delete them in a track, a pattern or the whole song.</dd>
+            <dt data-n="08">Undo</dt><dd>Everything: notes, samples and the song.</dd>
+          </dl>
+        </div>
+        <div class="col reveal">
+          <h3>Files</h3>
+          <dl>
+            <dt data-n="09">Modules</dt><dd>Saved as standard <code>.mod</code>, for any ProTracker player.</dd>
+            <dt data-n="10">Samples</dt><dd>WAV, IFF 8SVX, AIFF and raw, in and out.</dd>
+            <dt data-n="11">Export</dt><dd>The song as WAV, as a PreTracker song or as Cinter data.</dd>
+            <dt data-n="12">Safe</dt><dd>A save replaces the old file only when the new one is whole. Unsaved work is copied every five minutes.</dd>
+          </dl>
+        </div>
+        <div class="col reveal">
+          <h3>Shows</h3>
+          <dl>
+            <dt data-n="13">Scopes and meters</dt><dd>One of each for every channel.</dd>
+            <dt data-n="14">Size</dt><dd>How large the song is, and how much of that is samples.</dd>
+            <dt data-n="15">Time</dt><dd>Where you are in the song, and how long it is.</dd>
+            <dt data-n="16">Any window</dt><dd>From 1000 × 640 up, in Small, Medium or Big text.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">07</span>
+        <h2>Get started.</h2>
+        <p>Download, unzip, play.</p>
+      </div>
+      <ol class="steps reveal">
+        <li>Download <a href="#download">the latest release</a> and unzip it where you like.</li>
+        <li>Run <code>MagTracker.exe</code>. Everything it needs is inside.</li>
+        <li>Open a song with <kbd>Ctrl</kbd>+<kbd>O</kbd>, or load a sample and play it on the keyboard. <b>Right Alt</b> plays the song and <b>Space</b> stops it.</li>
+        <li>Press <b>Space</b> for edit mode and write. <kbd>F12</kbd> changes view, and <kbd>F9</kbd> shows every key.</li>
+      </ol>
+      <div class="notes reveal">
+        <div class="note"><p><b>The first time</b>, Windows may say that MagTracker comes from an unknown publisher, as the program is not code-signed. Choose <b>More info → Run anyway</b>.</p></div>
+        <div class="note"><p><b>New versions:</b> MagTracker can look for one each time it starts, if you say yes the first time it asks, or when you choose <b>Help → Check for updates now</b>. It updates itself with one click and opens your song again.</p></div>
+        <div class="note"><p><b>Not there yet:</b> recording samples from a microphone or a line in, songs from PreTracker 1.x, and versions for Mac and Linux. XM, S3M and IT songs do not open, as they have more in them than an Amiga module has room for.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">08</span>
+        <h2>How it works.</h2>
+      </div>
+      <div class="how reveal">
+        <div><div class="big">2.3D</div><h3>ProTracker's replayer</h3><p>Written anew in C# to behave as ProTracker 2.3D does, quirks and all, with pt2-clone as the reference. Every effect has its own test.</p></div>
+        <div><div class="big">4<small>voices</small></div><h3>Paula</h3><p>The Amiga's sound chip is emulated, voice by voice, and then its filters. The scopes show what each voice really plays.</p></div>
+        <div><div class="big">97<small>% and up</small></div><h3>Checked against another player</h3><p>Songs from other trackers were played beside the originals in libopenmpt. ChipTracker, NoiseRunner and UNIC songs have only been checked with test files of our own.</p></div>
+        <div><div class="big">1<small>song</small></div><h3>Nothing extra</h3><p>In a module you are offered only what a four-channel <code>.mod</code> can hold, so what you hear is what the Amiga gets.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="credits">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="no">09</span>
+        <h2>Thanks.</h2>
+      </div>
+      <div class="credits">
+        <p>MagTracker is by Magnar Harestad of Censor Design, built on the base of MagSID-Ultra.</p>
+        <p>ProTracker's behaviour was learnt from <a href="https://github.com/8bitbubsy/pt2-clone">pt2-clone</a> by Olav "8bitbubsy" Sørensen, and that of the other trackers from <a href="https://github.com/OpenMPT/openmpt">OpenMPT</a> and <a href="https://github.com/TheExiledCat/octamedic">octamedic</a>.</p>
+        <p>PreTracker is by Pink of Abyss. How its songs are played was learnt from <a href="https://git.platon42.de/chrisly42/PretrackerRaspberryCasket">Raspberry Casket</a> by Chris "platon42" Hodges.</p>
+        <p><a href="https://github.com/askeksa/Cinter">Cinter</a> is by Aske Simon Christensen, Blueberry of Loonies.</p>
+        <p>The window is made with <b>Avalonia</b>, and the sound goes through <b>PortAudio</b> and <b>NAudio</b>. Their licences are in the download. MagTracker comes with no warranty.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big" aria-hidden="true">MagTracker</div>
+    <span>© 2026 Magnar Harestad · Censor Design</span>
+    <a href="https://github.com/MagnarHarestad/magnarharestad.github.io/issues/new?title=MagTracker%3A%20">Report a problem</a>
+    <a href="https://magnarharestad.github.io/MagPlaySID/">MagPlaySID</a>
+    <a href="https://magnarharestad.github.io/MagSID/">MagSID Editor</a>
+  </div>
+</footer>
+
+<script src="site.js?v=1" defer></script>
+</body>
+</html>
