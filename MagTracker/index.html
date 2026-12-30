@@ -14,7 +14,7 @@
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./"><img src="favicon.png" alt="">MagTracker</a>
-    <span class="pill" id="version">v1.4</span>
+    <span class="pill" id="version">v1.5</span>
     <nav>
       <a href="#views">Views</a><a href="#sampler">Sampler</a><a href="#songs">Songs</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#how">How it works</a>
     </nav>
@@ -31,15 +31,15 @@
       <p class="lead"><b>A free editor for Amiga music, for Windows.</b> Write a song in a tracker, in a DAW or as lines drawn
         over a keyboard. It is one and the same song, heard as an Amiga plays it and saved as an ordinary <code>.mod</code>.</p>
       <div class="cta" id="download">
-        <a class="btn main" id="windows" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/download/magtracker-v1.4/MagTracker-1.4-windows-x64.zip">
+        <a class="btn main" id="windows" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/download/magtracker-v1.5/MagTracker-1.5-windows-x64.zip">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
           Download for Windows</a>
         <a class="btn ghost" href="#start">How to get started</a>
       </div>
-      <p class="meta">Windows 10 and 11, 64-bit · nothing to install · released <time id="released" datetime="2026-12-30">2026-12-30</time> · <a id="notes" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/tag/magtracker-v1.4">release notes</a></p>
+      <p class="meta">Windows 10 and 11, 64-bit · nothing to install · released <time id="released" datetime="2026-12-30">2026-12-30</time> · <a id="notes" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/tag/magtracker-v1.5">release notes</a></p>
       <figure class="stage">
         <div class="tilt" id="tilt">
-          <div class="titlebar" aria-hidden="true"><img src="favicon.png" alt=""><span><span id="titled">MagTracker v1.4</span> - copper sunrise.mod</span><i></i><i></i><i></i></div>
+          <div class="titlebar" aria-hidden="true"><img src="favicon.png" alt=""><span><span id="titled">MagTracker v1.5</span> - copper sunrise.mod</span><i></i><i></i><i></i></div>
           <img src="screenshots/retro.webp" width="1600" height="1000" alt="MagTracker's Retro view playing a song: the positions along the top, the samples at the left, a scope for each of the four channels, and the pattern in large letters with the row that is heard lit in the middle">
         </div>
         <figcaption>The Retro view, playing. The pattern glides past the row you hear, with a scope over each channel.</figcaption>
@@ -99,13 +99,24 @@
         <h2>A sampler that finds the loop.</h2>
         <p>Everything ProTracker does to a sample, in named groups, and some things it never did.</p>
       </div>
-      <figure class="wide reveal"><img src="screenshots/sampler.webp" width="1600" height="1000" loading="lazy" alt="The sampler open under the pattern: the wave, and under it groups for play, view, select, edit, loop, volume, tone, pitch, mix and echo, a tuner with a needle and a chord maker"></figure>
+      <figure class="wide reveal"><img src="screenshots/sampler.webp" width="1600" height="1000" loading="lazy" alt="The sampler open under the pattern: the wave, and under it groups for play, view, select, edit, loop, volume, tone, pitch, effects, mixing, creating, and a tuner with a needle"></figure>
+
+      <article class="spread reveal">
+        <div class="pic"><img src="screenshots/effects.webp" width="948" height="528" loading="lazy" alt="The effects window: the sample's wave, sixteen chords and a keyboard, and knobs for the delay and the reverb"></div>
+        <div>
+          <span class="label">Effects</span>
+          <h3>Chord, delay and reverb</h3>
+          <p>A rack of effects for a sample, with knobs and presets. You hear and see each turn at once, and the echoes keep time with the song's rows. The reverb goes from a small room to a space without end. A sample that loops still loops, and one switch lets you hear it as it was.</p>
+          <ul class="chips"><li>Room, plate, hall, space</li><li>Tape drive and wobble</li><li>Ducking</li><li>Strum and detune</li><li>Up to 8 notes</li></ul>
+        </div>
+      </article>
+
       <div class="cells">
         <article class="cell reveal"><span class="label">Load</span><h3>Any recording, made for Paula</h3><p>A stereo WAV of 48 kHz and 24 bits becomes a sample for the Amiga in one step, at the note you choose: nothing folds down into false tones, all eight bits are used, and a loop stays in tune. Hear it before you take it.</p></article>
         <article class="cell reveal"><span class="label">Loop</span><h3>Auto loop</h3><p>Mark roughly where the loop should be. It moves to the place nearby where the joint is heard the least, in tune with the sample, and what fades inside it is evened out.</p></article>
         <article class="cell reveal"><span class="label">Tuner</span><h3>Auto-tune</h3><p>A needle shows how the sample lies against its note, following what plays. One click gives it the finetune that suits it.</p></article>
-        <article class="cell reveal"><span class="label">Chord</span><h3>Chords in one sample</h3><p>Choose up to four notes, or major, minor, sus4 and the rest, and get a new sample that is the chord.</p></article>
-        <article class="cell reveal"><span class="label">Edit</span><h3>And the tools you know</h3><p>Cut, crop, draw, fade, filter, resample, reverse, mix, echo and cross-fade, in ProTracker's own way.</p></article>
+        <article class="cell reveal"><span class="label">Chord</span><h3>Chords in one sample</h3><p>Choose one of sixteen by name, or up to eight notes on a keyboard. Turn it, strum it, detune it. All the notes are in tune.</p></article>
+        <article class="cell reveal"><span class="label">Edit</span><h3>And the tools you know</h3><p>Cut, crop, draw, fade, filter, resample, reverse, mix, wobble and cross-fade, in ProTracker's own way.</p></article>
         <article class="cell reveal"><span class="label">Create</span><h3>Sounds from nothing</h3><p>Draw a wave with the mouse, start from a sine or a synthesizer, or make a sample of the pattern itself.</p></article>
       </div>
     </div>
@@ -131,11 +142,11 @@
       </article>
 
       <article class="spread flip reveal">
-        <div class="pic"><img src="screenshots/cinter.webp" width="680" height="313" loading="lazy" alt="Cinter's twelve numbers: the sine that is heard, the sine that moves it, and the envelope"></div>
+        <div class="pic"><img src="screenshots/cinter.webp" width="680" height="419" loading="lazy" alt="The wave of a sound, and under it Cinter's twelve numbers: the sine that is heard, the sine that moves it, and the envelope"></div>
         <div>
           <span class="label">Cinter</span>
           <h3>A sound in twelve numbers</h3>
-          <p>Make basses, bells and drums with Cinter's synthesizer in the sampler. Export the song as Cinter data, and Cinter's own player makes the sounds again in your Amiga intro.</p>
+          <p>Make basses, bells and drums with Cinter's synthesizer in the sampler, and see the wave change as you do. Export the song as Cinter data, and Cinter's own player makes the sounds again in your Amiga intro.</p>
         </div>
       </article>
 
