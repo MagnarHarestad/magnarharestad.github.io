@@ -173,10 +173,12 @@
   // The version, the date and the download follow the newest release of MagTracker, which has its
   // releases beside other programs', as magtracker-vX.Y. What the page says stands until GitHub
   // answers, or if it does not.
-  fetch('https://api.github.com/repos/MagnarHarestad/magnarharestad.github.io/releases?per_page=100')
-    .then(response => response.ok ? response.json() : null)
-    .then(releases => {
-      const release = (releases || []).find(r => /^magtracker-v\d+\.\d+$/.test(r.tag_name) && !r.prerelease);
+  const read = page => fetch('https://api.github.com/repos/MagnarHarestad/magnarharestad.github.io/releases?per_page=100&page=' + page)
+    .then(response => response.ok ? response.json() : null);
+  const isOurs = release => /^magtracker-v\d+\.\d+$/.test(release.tag_name);
+  read(1)
+    .then(async releases => {
+      const release = (releases || []).find(r => isOurs(r) && !r.prerelease);
       if (!release) return;
       const version = release.tag_name.replace('magtracker-', '');
       document.getElementById('version').textContent = version;
@@ -190,6 +192,19 @@
       const zip = (release.assets || []).find(asset => asset.name.endsWith('-windows-x64.zip'));
       if (zip) document.getElementById('windows').href = zip.browser_download_url;
       document.getElementById('notes').href = release.html_url;
+
+      // How many times MagTracker has been downloaded, all its releases together, the program's own
+      // updates too; the checksum files are not counted. GitHub gives at most 100 releases at a time.
+      // The line stays empty unless every one of them was read.
+      let total = 0;
+      for (let page = 1, some = releases; ; some = await read(++page)) {
+        if (!some) return;
+        for (const one of some.filter(isOurs))
+          for (const asset of one.assets || [])
+            if (!asset.name.endsWith('.txt')) total += asset.download_count;
+        if (some.length < 100) break;
+      }
+      if (total) document.getElementById('downloads').textContent = `${total.toLocaleString('en')} download${total === 1 ? '' : 's'} so far`;
     })
     .catch(() => {});
 })();
