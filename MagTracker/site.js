@@ -176,9 +176,12 @@
   const read = page => fetch('https://api.github.com/repos/MagnarHarestad/magnarharestad.github.io/releases?per_page=100&page=' + page)
     .then(response => response.ok ? response.json() : null);
   const isOurs = release => /^magtracker-v\d+\.\d+$/.test(release.tag_name);
+  // GitHub has those of one day in the order of their names, with 1.10 after 1.9: the numbers tell.
+  const numbers = release => release.tag_name.replace('magtracker-v', '').split('.').map(Number);
+  const newestFirst = (a, b) => numbers(b)[0] - numbers(a)[0] || numbers(b)[1] - numbers(a)[1];
   read(1)
     .then(async releases => {
-      const release = (releases || []).find(r => isOurs(r) && !r.prerelease);
+      const release = (releases || []).filter(r => isOurs(r) && !r.prerelease).sort(newestFirst)[0];
       if (!release) return;
       const version = release.tag_name.replace('magtracker-', '');
       document.getElementById('version').textContent = version;
