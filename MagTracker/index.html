@@ -14,7 +14,7 @@
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="./"><img src="favicon.png" alt="">MagTracker</a>
-    <span class="pill" id="version">v1.13</span>
+    <span class="pill" id="version">v1.14</span>
     <nav>
       <a href="#views">Views</a><a href="#sampler">Sampler</a><a href="#songs">Songs</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#how">How it works</a>
     </nav>
@@ -31,16 +31,16 @@
       <p class="lead"><b>A free editor for Amiga music, for Windows.</b> Write a song in a tracker, in a DAW or as lines drawn
         over a keyboard. It is one and the same song, heard as an Amiga plays it and saved as an ordinary <code>.mod</code>.</p>
       <div class="cta" id="download">
-        <a class="btn main" id="windows" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/download/magtracker-v1.13/MagTracker-1.13-windows-x64.zip">
+        <a class="btn main" id="windows" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/download/magtracker-v1.14/MagTracker-1.14-windows-x64.zip">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
           Download for Windows</a>
         <a class="btn ghost" href="#start">How to get started</a>
       </div>
       <p class="meta" id="downloads">&nbsp;</p>
-      <p class="meta">Windows 10 and 11, 64-bit · nothing to install · released <time id="released" datetime="2027-01-01">2027-01-01</time> · <a id="notes" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/tag/magtracker-v1.13">release notes</a></p>
+      <p class="meta">Windows 10 and 11, 64-bit · nothing to install · released <time id="released" datetime="2027-01-02">2027-01-02</time> · <a id="notes" href="https://github.com/MagnarHarestad/magnarharestad.github.io/releases/tag/magtracker-v1.14">release notes</a></p>
       <figure class="stage">
         <div class="tilt" id="tilt">
-          <div class="titlebar" aria-hidden="true"><img src="favicon.png" alt=""><span><span id="titled">MagTracker v1.13</span> - copper sunrise.mod</span><i></i><i></i><i></i></div>
+          <div class="titlebar" aria-hidden="true"><img src="favicon.png" alt=""><span><span id="titled">MagTracker v1.14</span> - copper sunrise.mod</span><i></i><i></i><i></i></div>
           <img src="screenshots/retro.webp" width="1600" height="1000" alt="MagTracker's Retro view playing a song: the positions along the top, the samples at the left, a scope for each of the four channels, and the pattern in large letters with the row that is heard lit in the middle">
         </div>
         <figcaption>The Retro view, playing. The pattern glides past the row you hear, with a scope over each channel.</figcaption>
@@ -118,6 +118,15 @@
           <span class="label">EQ</span>
           <h3>Drag the sound into shape</h3>
           <p>Six points on a curve, drawn over the sample's own spectrum: a cut, a shelf and a bell for the lows, and the same for the highs. Drag them and hear it at once, on the whole sample or only on the part you marked. Or begin with a preset.</p>
+        </div>
+      </article>
+
+      <article class="spread reveal">
+        <div class="pic"><img src="screenshots/record.webp" width="792" height="348" loading="lazy" alt="The recording window: the sound card that is chosen, a level meter, what was recorded with the part that sounds marked, and how it is made a sample"></div>
+        <div>
+          <span class="label">Record</span>
+          <h3>From a microphone, or from what you hear</h3>
+          <p>Choose the sound card: a microphone, a line in, or all that plays in your headphones or speakers. Press Record, and the silence before and after is left out for you. Mark the part you want, hear it as the sample it becomes, and put it in the song.</p>
         </div>
       </article>
 
@@ -250,7 +259,7 @@
           <dl>
             <dt data-n="09">Modules</dt><dd>Saved as standard <code>.mod</code>, for any ProTracker player.</dd>
             <dt data-n="10">Samples</dt><dd>WAV, IFF 8SVX, AIFF and raw, in and out.</dd>
-            <dt data-n="11">Export</dt><dd>The song's sound as WAV, FLAC, AIFF, MP3, Ogg Vorbis, Opus or AAC; the song as a PreTracker song or as Cinter data.</dd>
+            <dt data-n="11">Export</dt><dd>The song's sound as WAV, FLAC, AIFF, MP3, Ogg Vorbis, Opus or AAC; the song as a PreTracker song, as Cinter data, or packed as P61 for The Player 6.1, with or without packed samples.</dd>
             <dt data-n="12">Safe</dt><dd>A save replaces the old file only when the new one is whole. Unsaved work is copied every five minutes.</dd>
           </dl>
         </div>
@@ -277,13 +286,13 @@
       <ol class="steps reveal">
         <li>Download <a href="#download">the latest release</a> and unzip it where you like.</li>
         <li>Run <code>MagTracker.exe</code>. Everything it needs is inside.</li>
-        <li>Open a song with <kbd>Ctrl</kbd>+<kbd>O</kbd>, or load a sample and play it on the keyboard. <b>Right Alt</b> plays the song, <b>F4</b> plays it from the cursor, and <b>Space</b> stops it.</li>
+        <li>Open a song with <kbd>Ctrl</kbd>+<kbd>O</kbd>, or load a sample and play it on the keyboard. <b>Right Alt</b> plays the song, <b>F3</b> plays the pattern from the cursor, and <b>F4</b> stops.</li>
         <li>Press <b>Space</b> for edit mode and write. <kbd>F12</kbd> changes view, and <kbd>F9</kbd> shows every key.</li>
       </ol>
       <div class="notes reveal">
         <div class="note"><p><b>The first time</b>, Windows may say that MagTracker comes from an unknown publisher, as the program is not code-signed. Choose <b>More info → Run anyway</b>.</p></div>
         <div class="note"><p><b>New versions:</b> MagTracker can look for one each time it starts, if you say yes the first time it asks, or when you choose <b>Help → Check for updates now</b>. It updates itself with one click and opens your song again.</p></div>
-        <div class="note"><p><b>Not there yet:</b> recording samples from a microphone or a line in, songs from PreTracker 1.x, and versions for Mac and Linux. XM, S3M and IT songs do not open, as they have more in them than an Amiga module has room for.</p></div>
+        <div class="note"><p><b>Not there yet:</b> songs from PreTracker 1.x, and versions for Mac and Linux. XM, S3M and IT songs do not open, as they have more in them than an Amiga module has room for.</p></div>
       </div>
     </div>
   </section>
@@ -313,7 +322,7 @@
         <p>MagTracker is by Magnar Harestad of Censor Design, built on the base of MagSID-Ultra.</p>
         <p>ProTracker's behaviour was learnt from <a href="https://github.com/8bitbubsy/pt2-clone">pt2-clone</a> by Olav "8bitbubsy" Sørensen, and that of the other trackers from <a href="https://github.com/OpenMPT/openmpt">OpenMPT</a> and <a href="https://github.com/TheExiledCat/octamedic">octamedic</a>.</p>
         <p>PreTracker is by Pink of Abyss. How its songs are played was learnt from <a href="https://git.platon42.de/chrisly42/PretrackerRaspberryCasket">Raspberry Casket</a> by Chris "platon42" Hodges.</p>
-        <p><a href="https://github.com/askeksa/Cinter">Cinter</a> is by Aske Simon Christensen, Blueberry of Loonies.</p>
+        <p><a href="https://github.com/askeksa/Cinter">Cinter</a> is by Aske Simon Christensen, Blueberry of Loonies. The Player 6.1 is by Jarno Paananen, Guru of Sahara Surfers.</p>
         <p>The window is made with <b>Avalonia</b>, and the sound goes through <b>PortAudio</b> and <b>NAudio</b>. Their licences are in the download. MagTracker comes with no warranty.</p>
         <p>VST is a trademark of Steinberg Media Technologies GmbH.</p>
       </div>
